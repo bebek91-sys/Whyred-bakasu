@@ -887,7 +887,11 @@ jobs:
           PSHA="$(sha256sum "$GITHUB_WORKSPACE/repo/patches/susfs_patch_to_4.19.patch" | cut -d' ' -f1)"
           echo "sha256 patch SUSFS tertanam: ${PSHA}"
           # Pemeriksaan integritas blok base64 (harus sama dengan salinan tertanam bawaan).
-          [ "$PSHA" = "4f31ca9c0d9b3eb6c166214fba365d3e9cd49fdbb8ebb8228c644042c26fcf1a" ] || echo "::error::sha256 patch SUSFS tertanam (${PSHA:0:12}) tidak sama dengan yang diharapkan (4f31ca9c0d9b): blok base64 rusak/diubah"; exit 1
+          if [ "$PSHA" != "4f31ca9c0d9b3eb6c166214fba365d3e9cd49fdbb8ebb8228c644042c26fcf1a" ]; then
+            echo "::error::sha256 patch SUSFS tertanam (${PSHA:0:12}) tidak sama dengan yang diharapkan (4f31ca9c0d9b): blok base64 rusak/diubah"
+            exit 1
+          fi
+          echo "OK      sha256 patch SUSFS tertanam cocok"
 
       - name: Integrasikan SUSFS Jack (kernel-side, 4.19)
         if: ${{ env.SUSFS_ENABLE == 'true' }}
